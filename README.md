@@ -369,7 +369,7 @@ cents exact), and `--out` writes the report to a file.
 | `--check` | Exit 1 if any error is found |
 | `--strict` | With --check, also exit 1 on warnings |
 | `--out` | Write the report to a file |
-
+| `--carrier NAME` | Audit only certificates for the given carrier (case-insensitive) |
 ## Edge cases
 
 * A row with too many or too few fields is a malformed-row

@@ -760,6 +760,8 @@ def build_parser():
                         help="with --check, also exit 1 on warnings")
     parser.add_argument("--out", default=None,
                         help="write the report to a file")
+    
+    parser.add_argument("--carrier", default=None, help="Audit only certificates matching this carrier name (case-insensitive).")
     return parser
 
 
@@ -779,6 +781,10 @@ def main(argv=None):
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
+    if args.carrier is not None:
+        target_carrier = carrier_key(args.carrier)
+        certificates = [cert for cert in certificates if carrier_key(cert["carrier"]) == target_carrier]
+        findings = [f for f in findings if carrier_key(f.carrier) == target_carrier]
     findings.extend(audit(certificates, as_of,
                           expiry_days=args.expiry_days,
                           min_liability=args.min_liability,

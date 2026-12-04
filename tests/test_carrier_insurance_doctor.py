@@ -770,6 +770,18 @@ class TestExampleFiles(unittest.TestCase):
         self.assertEqual(summary["errors"], 27)
         self.assertEqual(summary["below_minimum"], 6)
 
+def test_carrier_filter_and_case_insensitive_match(self):
+        import json
+        path = os.path.join(self.examples, "sample.csv")
+        buf = io.StringIO()
+        with redirect_stdout(buf): cid.main([path, "--as-of", "2026-11-30", "--carrier", "Blue Ridge Freight", "--json"])
+        data = json.loads(buf.getvalue())
+        self.assertEqual((data["summary"]["certificates"], data["summary"]["findings"], data["summary"]["errors"]), (3, 1, 1))
+        self.assertEqual(data["findings"][0]["code"], "duplicate-certificate")
+        self.assertIn("C-118", json.dumps(data["findings"][0]))
+        buf2 = io.StringIO()
+        with redirect_stdout(buf2): cid.main([path, "--as-of", "2026-11-30", "--carrier", "blue ridge freight", "--json"])
+        self.assertEqual(json.loads(buf2.getvalue()), data)          
 
 if __name__ == "__main__":
     unittest.main()
